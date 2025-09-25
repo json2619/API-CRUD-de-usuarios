@@ -20,4 +20,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     @Query("SELECT u FROM Usuario u WHERE u.edad = :edad")
     List<Usuario> buscarPorEdadExacta(Integer edad);
 
+    // 3️⃣ Query con @Query (SQL nativo)
+    @Query(value = "SELECT * FROM USUARIO u WHERE u.apellidos = :apellido", nativeQuery = true)
+    List<Usuario> buscarPorApellido(String apellido);
+
 }
